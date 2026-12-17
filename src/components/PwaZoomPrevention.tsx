@@ -1,6 +1,4 @@
-"use client";
-
-import { useEffect } from "react";
+import { useEffect } from 'react';
 
 /**
  * Client component that disables pinch-to-zoom and gesture zooming on mobile / PWA devices.
@@ -20,11 +18,11 @@ export default function PwaZoomPrevention() {
         const target = e.target as HTMLElement | null;
         const isInteractive =
           target &&
-          (target.tagName === "BUTTON" ||
-            target.tagName === "INPUT" ||
-            target.tagName === "A" ||
-            target.tagName === "TEXTAREA" ||
-            target.tagName === "SELECT");
+          (target.tagName === 'BUTTON' ||
+            target.tagName === 'INPUT' ||
+            target.tagName === 'A' ||
+            target.tagName === 'TEXTAREA' ||
+            target.tagName === 'SELECT');
         if (!isInteractive) {
           e.preventDefault();
         }
@@ -39,18 +37,18 @@ export default function PwaZoomPrevention() {
       }
     };
 
-    document.addEventListener("gesturestart", preventGesture, { passive: false });
-    document.addEventListener("gesturechange", preventGesture, { passive: false });
-    document.addEventListener("gestureend", preventGesture, { passive: false });
-    document.addEventListener("touchend", preventDoubleTap, { passive: false });
-    window.addEventListener("wheel", preventCtrlWheel, { passive: false });
+    document.addEventListener('gesturestart', preventGesture, { passive: false });
+    document.addEventListener('gesturechange', preventGesture, { passive: false });
+    document.addEventListener('gestureend', preventGesture, { passive: false });
+    document.addEventListener('touchend', preventDoubleTap, { passive: false });
+    window.addEventListener('wheel', preventCtrlWheel, { passive: false });
 
     return () => {
-      document.removeEventListener("gesturestart", preventGesture);
-      document.removeEventListener("gesturechange", preventGesture);
-      document.removeEventListener("gestureend", preventGesture);
-      document.removeEventListener("touchend", preventDoubleTap);
-      window.removeEventListener("wheel", preventCtrlWheel);
+      document.removeEventListener('gesturestart', preventGesture);
+      document.removeEventListener('gesturechange', preventGesture);
+      document.removeEventListener('gestureend', preventGesture);
+      document.removeEventListener('touchend', preventDoubleTap);
+      window.removeEventListener('wheel', preventCtrlWheel);
     };
   }, []);
 

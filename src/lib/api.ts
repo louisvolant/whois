@@ -1,10 +1,7 @@
-// frontend/src/lib/api.ts
 import axios from "axios";
 
-console.log('API_URL value at runtime:', process.env.NEXT_PUBLIC_API_URL);
-
 const apiClient = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || "",
+  baseURL: import.meta.env.VITE_API_URL || "",
   withCredentials: true,
   timeout: 10000,
 });

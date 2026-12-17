@@ -1,0 +1,17 @@
+export interface LinkItem {
+  label: string;
+  href: string;
+}
+
+export const externalLinks: LinkItem[] = [
+  { label: 'Personal Page', href: 'https://www.louisvolant.com' },
+  { label: 'Password Keeper', href: 'https://www.securaised.net' },
+  { label: 'Skipass Checker', href: 'https://skipass-earlybird-checker.louisvolant.com' },
+  { label: 'Sun Over The Cloud', href: 'https://sunoverthe.cloud' },
+  { label: 'Build My CV', href: 'https://buildmycv.net' },
+  { label: 'My 20 years old blog', href: 'https://www.abricocotier.fr' },
+  { label: 'Currency Converter', href: 'https://currency-converter-pwa-js.vercel.app/' },
+  { label: 'MyFilmList', href: 'https://www.myfilmlist.net' },
+  { label: 'FuelStats', href: 'https://www.fuelstats.net' },
+  { label: 'OpenSkipass', href: 'https://www.openskipass.com' },
+];
